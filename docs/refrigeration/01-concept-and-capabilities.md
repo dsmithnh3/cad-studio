@@ -21,7 +21,7 @@ The principal new product investment is dependable engineering data and direct e
 | Layout | Generated station arrangement | Direct placement, snapping, transforms and access envelopes | R2 |
 | Piping | Straight scripted spools | Port-to-port orthogonal routes, fittings and measured lengths | R2 |
 | Validation | Validity and solid-overlap checks | Connection, parameter, access and insulation checks | R1-R2 |
-| Isometrics | Not demonstrated | Route-derived drawings and spool schedules | R3 |
+| Isometrics | Assembly presentation views demonstrated; production piping isometrics absent | Route-derived drawings and spool schedules | R3 |
 | Drawing recognition | Not demonstrated | Evidence-backed proposals requiring confirmation | R4 |
 | Estimating | Counts only | Revisioned quantity exchange and change reconciliation | R4 |
 | Engineering rules | Not demonstrated | Reviewed, versioned rules with applicability and unknowns | R5 |
@@ -37,7 +37,7 @@ Equipment layouts later include compressors, vessels, pumps, evaporators and con
 
 ## Architecture decisions and trade-offs
 
-- Retain SwiftUI/AppKit and RealityKit for native interaction. Keep exact geometry in the geometry worker; mesh picking alone cannot certify exact dimensions.
+- Retain the CAD Studio host for the next R1 slice, with an independent engineering core and selected Zenit package adapters; keep CircuitPro/new-host adoption behind the [foundation decision gates](16-codebase-foundation-evaluation.md). Retain SwiftUI/AppKit and RealityKit for native interaction. Keep exact geometry in the geometry worker; mesh picking alone cannot certify exact dimensions.
 - Use a versioned SQLite project store as the proposed canonical persistence layer, with Codable exchange snapshots. Compared with script/JSON-only projects this adds migration work but provides transactions and referential integrity. Do not add an ORM dependency until justified and approved.
 - Use Swift 6 strict concurrency. Serialize writes through a project actor; run geometry outside the UI process with explicit job cancellation, timeouts and diagnostics.
 - Keep build123d for bounded solids and exports. Generate simplified display meshes for large arrangements; benchmark before promising facility-scale performance.
